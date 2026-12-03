@@ -315,12 +315,90 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 4. DOWNLOAD FEEDBACK TOAST
+  // 4. REAL-TIME VERIFIED DOWNLOAD COUNTER (SUPABASE) + FEEDBACK TOAST
   // ---------------------------------------------------------------------------
   const dlToast = document.getElementById("dl-toast");
+  const elDlNum = document.getElementById("dl-counter-num");
+  const elDlLabel = document.getElementById("dl-counter-label");
   let toastTimer = null;
+  let currentDownloads = null;
+
+  function renderDownloadCounter(val) {
+    if (!elDlNum || typeof val !== "number" || Number.isNaN(val)) return;
+    currentDownloads = val;
+    elDlNum.textContent = val.toLocaleString("es-VE");
+    if (elDlLabel) {
+      elDlLabel.textContent =
+        val === 1
+          ? "persona ya descargó WinSpeed Pro"
+          : "personas ya descargaron WinSpeed Pro";
+    }
+  }
+
+  async function fetchDownloadCount() {
+    try {
+      const r = await fetch(
+        `${SUPABASE_URL}/rest/v1/site_metrics?key=eq.downloads&select=count`,
+        {
+          headers: {
+            apikey: SUPABASE_ANON,
+            Authorization: `Bearer ${SUPABASE_ANON}`,
+          },
+        }
+      );
+      if (r.ok) {
+        const rows = await r.json();
+        if (Array.isArray(rows) && rows[0] && typeof rows[0].count === "number") {
+          renderDownloadCounter(rows[0].count);
+          return;
+        }
+      }
+    } catch {
+      /* fallback below */
+    }
+    const localVal = Number(localStorage.getItem("ws_dl_count") || "0");
+    renderDownloadCounter(Number.isFinite(localVal) ? localVal : 0);
+  }
+
+  async function recordDownloadClick() {
+    const alreadyCounted = sessionStorage.getItem("ws_dl_counted") === "1";
+    if (alreadyCounted) return;
+    sessionStorage.setItem("ws_dl_counted", "1");
+
+    const optimistic = (currentDownloads ?? 0) + 1;
+    renderDownloadCounter(optimistic);
+    try {
+      localStorage.setItem("ws_dl_count", String(optimistic));
+    } catch {
+      /* ignore */
+    }
+
+    try {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/increment_download_count_rpc`, {
+        method: "POST",
+        headers: {
+          apikey: SUPABASE_ANON,
+          Authorization: `Bearer ${SUPABASE_ANON}`,
+          "Content-Type": "application/json",
+        },
+        body: "{}",
+      });
+      if (r.ok) {
+        const serverVal = await r.json();
+        if (typeof serverVal === "number") {
+          renderDownloadCounter(serverVal);
+        }
+      }
+    } catch {
+      /* keep optimistic count */
+    }
+  }
+
+  fetchDownloadCount();
+
   document.querySelectorAll(".js-download-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
+      recordDownloadClick();
       if (!dlToast) return;
       dlToast.classList.add("show");
       if (toastTimer) window.clearTimeout(toastTimer);
@@ -451,11 +529,11 @@
       btnCycleAnnual.classList.toggle("active", selectedCycle === "annual");
     }
 
-    // Live BCV Bs amount
+    // Live BCV Bs amount (clean official BCV label, no external API brand names)
     if (elBcvAmount && elBcvNote) {
       if (bcvRate && bcvRate > 0) {
         elBcvAmount.textContent = formatBs(finalUsd * bcvRate);
-        elBcvNote.textContent = `Tasa oficial BCV: Bs. ${bcvRate.toFixed(2)} / USD (${bcvSource})`;
+        elBcvNote.textContent = `Tasa oficial BCV del día: Bs. ${bcvRate.toFixed(2)} / USD`;
       } else {
         elBcvAmount.textContent = "Calculada en la app";
         elBcvNote.textContent = "Conversión automática a tasa oficial BCV al elegir Pago Móvil";
@@ -534,7 +612,7 @@
         const rate = Number(data.promedio || data.venta);
         if (rate > 1) {
           bcvRate = rate;
-          bcvSource = "BCV · DolarApi";
+          bcvSource = "BCV Oficial";
           renderPricingAndPromo();
           return;
         }

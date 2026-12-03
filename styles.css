@@ -352,6 +352,37 @@ button {
   gap: 5px;
 }
 
+/* Live Verified Download Counter */
+.dl-counter-pill {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #0c121b;
+  border: 1px solid #223047;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.dl-counter-pill .dl-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--emerald);
+  box-shadow: 0 0 8px rgba(34, 229, 139, 0.55);
+  flex-shrink: 0;
+}
+
+.dl-counter-pill strong {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+}
+
 .hero-facts {
   margin-top: 32px;
   padding-top: 24px;

@@ -1,0 +1,7 @@
+{
+  "version": "2.0.0",
+  "releasedAt": "2026-12-03",
+  "notes": "Minimizado automático a la bandeja de Windows al cerrar, avisos de actualización integrados, Mi PC y Limpieza gratis y tasa oficial BCV.",
+  "downloadUrl": "https://mtovardev.github.io/WinSpeedDownload/downloads/WinSpeed_Pro_Setup.exe",
+  "mandatory": false
+}
