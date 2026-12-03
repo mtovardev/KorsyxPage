@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WinSpeed Pro — Menos ping y mejor rendimiento en Windows 10/11</title>
+    <meta
+      name="description"
+      content="Optimiza tu conexión para War Thunder, Escape from Tarkov, Arena Breakout, Valorant y Discord en 1 clic. Sin saber de redes, 100% seguro con anti-cheats y monitor de PC gratis."
+    />
+    <meta property="og:title" content="WinSpeed Pro — Menos ping. Cero tirones. Sin saber de redes." />
+    <meta
+      property="og:description"
+      content="Descarga gratis WinSpeed Pro para Windows 10/11 (2.1 MB). Comprueba el Antes y Después real de tu internet y limpia tu PC en 1 clic."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Subtle December-only Snowfall Overlay -->
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+    <!-- Live Scheduled Promo Banner (auto-synced with Admin Panel) -->
+    <div id="promo-bar" class="promo-bar" role="region" aria-label="Promoción activa">
+      <div class="promo-bar-inner">
+        <span id="promo-badge" class="promo-badge">OFERTA</span>
+        <span id="promo-text" class="promo-text"></span>
+        <span id="promo-timer" class="promo-timer" style="display: none"></span>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#inicio" class="brand" aria-label="WinSpeed Pro Inicio">
+          <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="60" height="60" rx="14" fill="#0B1018" stroke="#223046" stroke-width="2.5" />
+            <path
+              d="M10 36H21L27.5 17L36.5 47L43 28H54"
+              stroke="#22E58B"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="54" cy="28" r="3.2" fill="#E6FFF4" />
+          </svg>
+          <span>WINSPEED</span>
+          <span class="brand-ver">v2.0</span>
+        </a>
+
+        <nav id="main-nav" class="nav-links" aria-label="Navegación principal">
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#modulos">Juegos y PC</a>
+          <a href="#planes">Planes</a>
+          <a href="#instalar">Instalación</a>
+          <a href="#faq">Preguntas</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            href="./downloads/WinSpeed_Pro_2.0.0_Setup.exe"
+            download="WinSpeed_Pro_2.0.0_Setup.exe"
+            class="btn btn-primary js-download-btn"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Descargar Gratis</span>
+          </a>
+          <button
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            type="button"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-eyebrow">
+              <span class="pulse-dot"></span>
+              <span>WINDOWS 10 Y 11 · 2.1 MB · SIN RIESGO DE BAN</span>
+            </div>
+
+            <h1 class="hero-title">
+              Menos ping. Cero tirones. <span>Sin saber de redes.</span>
+            </h1>
+
+            <p class="hero-lead">
+              ¿Tienes internet rápido pero tus partidas siguen subiendo de ping o se entrecorta Discord? WinSpeed afina Windows y tu conexión en 1 clic, te muestra el <strong>Antes y Después real</strong> y mantiene tu PC rápida sin consumir memoria.
+            </p>
+
+            <div class="hero-cta-row">
+              <a
+                href="./downloads/WinSpeed_Pro_2.0.0_Setup.exe"
+                download="WinSpeed_Pro_2.0.0_Setup.exe"
+                class="btn btn-primary btn-lg js-download-btn"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Descargar para Windows (2.1 MB)</span>
+              </a>
+              <a href="#planes" class="btn btn-secondary btn-lg">Ver planes y precios</a>
+            </div>
+
+            <div class="download-meta">
+              <span>Instalador en español (.exe)</span>
+              <span>·</span>
+              <span>Elige si quieres acceso directo en el Escritorio</span>
+              <span>·</span>
+              <span>Desinstalación limpia</span>
+            </div>
+
+            <div class="hero-facts">
+              <div class="fact-item">
+                <strong>Cero riesgo de ban</strong>
+                <span>Compatible con EAC, BattlEye, ACE y Vanguard.</span>
+              </div>
+              <div class="fact-item">
+                <strong>Ideal para 8 y 16 GB</strong>
+                <span>Motor nativo liviano que no te quita FPS.</span>
+              </div>
+              <div class="fact-item">
+                <strong>100% reversible</strong>
+                <span>Guarda copia de seguridad antes de aplicar cambios.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Live App Preview -->
+          <div class="app-preview" aria-label="Vista interactiva de WinSpeed Pro">
+            <div class="preview-titlebar">
+              <div class="preview-brand">
+                <svg width="18" height="18" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0B1018" stroke="#223046" stroke-width="3" />
+                  <path d="M10 36H21L27.5 17L36.5 47L43 28H54" stroke="#22E58B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>WinSpeed Pro</span>
+              </div>
+              <div class="preview-net">
+                <span>Cable</span>
+                <span class="down" id="sim-rx">↓ 4.2</span>
+                <span class="up" id="sim-tx">↑ 1.1 Mbps</span>
+              </div>
+            </div>
+
+            <div class="preview-body">
+              <div class="preview-controls">
+                <div class="preset-tabs" role="tablist" aria-label="Elegir juego para comparar">
+                  <button type="button" class="preset-btn active" data-preset="warthunder">War Thunder</button>
+                  <button type="button" class="preset-btn" data-preset="tarkov">Tarkov</button>
+                  <button type="button" class="preset-btn" data-preset="abi">Arena Breakout</button>
+                  <button type="button" class="preset-btn" data-preset="valorant">Valorant</button>
+                  <button type="button" class="preset-btn" data-preset="discord">Discord + Diario</button>
+                </div>
+
+                <div class="state-switch" role="group" aria-label="Comparar Antes y Después">
+                  <button type="button" id="btn-before" class="state-btn">Antes</button>
+                  <button type="button" id="btn-after" class="state-btn active-after">Después</button>
+                </div>
+              </div>
+
+              <div class="telemetry-strip">
+                <div class="metric-box">
+                  <span class="label">Ping en vivo</span>
+                  <span id="sim-ping" class="val val-good">52 ms</span>
+                </div>
+                <div class="metric-box">
+                  <span class="label">Tirones (Jitter)</span>
+                  <span id="sim-jitter" class="val val-good">±1.6 ms</span>
+                </div>
+                <div class="metric-box">
+                  <span class="label">Pérdida</span>
+                  <span id="sim-loss" class="val val-good">0%</span>
+                </div>
+                <div class="metric-box">
+                  <span class="label">Windows</span>
+                  <span id="sim-score" class="val val-sky">100%</span>
+                </div>
+              </div>
+
+              <div class="canvas-frame">
+                <div class="canvas-head">
+                  <span id="sim-label">Estabilidad en tiempo real · War Thunder</span>
+                  <span id="sim-mode-tag" class="mono" style="color: #22e58b">OPTIMIZADO</span>
+                </div>
+                <canvas id="demo-canvas" width="520" height="150"></canvas>
+              </div>
+
+              <div id="sim-verdict" class="preview-verdict is-after">
+                <span id="sim-verdict-text">
+                  Conexión estable: prioridad directa para War Thunder y cero descargas ocultas metiendo lag.
+                </span>
+                <strong id="sim-delta" class="mono" style="white-space: nowrap">-44 ms</strong>
+              </div>
+              <div class="preview-note">
+                Simulación interactiva · Pulsa <strong>Antes</strong> y <strong>Después</strong> o cambia de juego para comparar.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY LAG HAPPENS (PLAIN SPANISH, ZERO JARGON) -->
+      <section id="como-funciona" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">EXPLICADO SIN TECNICISMOS</div>
+            <h2 class="section-title">¿Por qué tienes buen internet y aún sufres tirones?</h2>
+            <p class="section-sub">
+              No hace falta entender de redes para arreglarlo. WinSpeed se encarga de las tres causas reales del lag en Windows y te muestra los resultados con claridad.
+            </p>
+          </div>
+
+          <div class="steps-grid">
+            <article class="card">
+              <span class="step-num">01 · WINDOWS FRENA TUS JUEGOS</span>
+              <h3>Ahorro de energía y descargas ocultas</h3>
+              <p>
+                De fábrica, Windows agrupa paquetes para ahorrar energía y baja actualizaciones en segundo plano mientras juegas. Eso crea picos de ping aunque tengas fibra de 200 o 600 megas.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="step-num">02 · PRUEBA ANTES VS. DESPUÉS</span>
+              <h3>Resultados reales, no promesas</h3>
+              <p>
+                Antes de cambiar nada, WinSpeed mide tu velocidad actual (Mbps o Gbps), tu ping y tu respuesta de conexión. Luego aplica los ajustes seguros y vuelve a medir para que veas la diferencia exacta.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="step-num">03 · DIAGNÓSTICO EN 3 PARADAS</span>
+              <h3>Sabes al instante dónde está el fallo</h3>
+              <p>
+                En 2 segundos te dice con palabras simples si el retraso ocurre entre tu PC y el módem, en tu proveedor de internet o en el camino internacional al servidor del juego.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE DUAL-ENGINE SHOWCASE -->
+      <section id="modulos" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">UN SOLO PROGRAMA PARA TU RED Y TU EQUIPO</div>
+            <h2 class="section-title">Hecho para jugar, hablar por Discord y trabajar fluido</h2>
+            <p class="section-sub">
+              Explora cada módulo de WinSpeed Pro. Todo está diseñado para PCs de 8 y 16 GB de RAM sin consumir recursos mientras juegas.
+            </p>
+          </div>
+
+          <div class="showcase-wrap">
+            <div class="feature-nav" role="tablist" aria-label="Módulos de WinSpeed">
+              <button type="button" class="feature-tab active" data-stage="gaming">
+                <div class="feature-tab-top">
+                  <strong>Juegos Online y Discord Voz</strong>
+                  <span class="pill-pro">GRATIS + PRO</span>
+                </div>
+                <span class="desc">Detecta los juegos instalados en tu PC y les da prioridad automática.</span>
+              </button>
+
+              <button type="button" class="feature-tab" data-stage="pc">
+                <div class="feature-tab-top">
+                  <strong>Mi PC y Limpieza</strong>
+                  <span class="pill-free">INCLUIDO GRATIS</span>
+                </div>
+                <span class="desc">Monitor en vivo de CPU, RAM, gráficas y discos + limpieza y copia de seguridad.</span>
+              </button>
+
+              <button type="button" class="feature-tab" data-stage="daily">
+                <div class="feature-tab-top">
+                  <strong>Modo Trabajo y Uso Diario</strong>
+                  <span class="pill-pro">WINSPEED PRO</span>
+                </div>
+                <span class="desc">Videollamadas sin cortes, streaming estable y navegación más ágil.</span>
+              </button>
+
+              <button type="button" class="feature-tab" data-stage="safety">
+                <div class="feature-tab-top">
+                  <strong>Seguridad Anti-Cheat y Respaldo</strong>
+                  <span class="pill-free">100% SEGURO</span>
+                </div>
+                <span class="desc">Sin riesgo de ban y con restauración completa de fábrica en 1 clic.</span>
+              </button>
+            </div>
+
+            <div class="feature-stage">
+              <div class="stage-panel active" data-panel="gaming">
+                <div>
+                  <h3>Tus juegos siempre pasan primero</h3>
+                  <p>
+                    WinSpeed escanea automáticamente qué juegos Online tienes instalados en tu PC (Steam, Epic, Riot, Battlestate, Ubisoft, EA, Xbox o cualquier archivo .exe) y les da prioridad directa sobre el resto de programas.
+                  </p>
+                  <ul class="check-list">
+                    <li>
+                      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+                      <span><strong>Sin cortes en Discord:</strong> protege tu canal de voz para que nunca suenes robótico en medio de una partida.</span>
+                    </li>
+                    <li>
+                      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+                      <span><strong>Velocidad auto-detectada:</strong> funciona igual si tienes 30 Mbps, 200 Mbps, 600 Mbps o más de 1 Gbps.</span>
+                    </li>
+                    <li>
+                      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+                      <span><strong>Ruta rápida internacional:</strong> si tu proveedor da rodeos largos fuera del país, te guía para probar Cloudflare WARP en 1 clic.</span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="stage-chips">
+                  <span class="chip">War Thunder</span>
+                  <span class="chip">Escape from Tarkov</span>
+                  <span class="chip">Arena Breakout: Infinite</span>
+                  <span class="chip">Valorant</span>
+                  <span class="chip">CS2</span>
+                  <span class="chip">Fortnite</span>
+                  <span class="chip">Cualquier .exe</span>
+                </div>
+              </div>
+
+              <div class="stage-panel" data-panel="pc">
+                <div>
+                  <h3>Cuida tu PC sin instalar programas pesados</h3>
+                  <p>
+                    Incluido tanto en el plan Gratuito como en PRO. Pensado especialmente para que equipos de 8 GB y 16 GB de RAM mantengan la memoria limpia antes de abrir un juego exigente.
+                  </p>
+                  <ul class="check-list">
+                    <li>
+                      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+                      <span><strong>Hardware real en vivo:</strong> consulta tu procesador, memoria RAM, gráfica integrada y gráfica dedicada, y espacio en discos SSD/HDD.</span>
+                    </li>
+                    <li>
+                      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+                      <span><strong>Limpieza rápida en 1 clic:</strong> libera RAM ocupada, vacía la papelera de reciclaje, borra archivos temporales y optimiza tus discos (TRIM).</span>
+                    </li>
+                    <li>
+                      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+                      <span><strong>Copia de seguridad oficial:</strong> crea un Punto de Restauración de Windows y activa el Modo Juego + Alto Rendimiento al instante.</span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="stage-chips">
+                  <span class="chip">Liberar RAM</span>
+                  <span class="chip">GPU Integrada y Dedicada</span>
+                  <span class="chip">Optimizar SSD / NVMe</span>
+                  <span class="chip">Vaciar Papelera</span>
+                  <span class="chip">Punto de Restauración</span>
+                </div>
+              </div>
+
+              <div class="stage-panel" data-panel="daily">
+                <div>
+                  <h3>También acelera tu día a día</h3>
+                  <p>
+                    Cuando terminas de jugar, cambia de perfil con un clic para priorizar reuniones, clases en línea, transmisiones en OBS y descargas sin saturar tu red.
+                  </p>
+                  <ul class="check-list">
+                    <li>
+                      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+                      <span><strong>DNS más rápido automático:</strong> prueba los servidores más cercanos a tu ciudad y selecciona el que abre tus páginas en menos milisegundos.</span>
+                    </li>
+                    <li>
+                      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+                      <span><strong>Streaming y videollamadas:</strong> mantiene estable la subida en OBS, Zoom, Meet y Teams incluso cuando hay otros dispositivos en casa.</span>
+                    </li>
+                    <li>
+                      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+                      <span><strong>Tráfico en tiempo real:</strong> mira exactamente cuántos megas de bajada y subida está usando tu PC desde la barra superior.</span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="stage-chips">
+                  <span class="chip">Zoom / Meet / Teams</span>
+                  <span class="chip">OBS Streaming</span>
+                  <span class="chip">DNS Automático</span>
+                  <span class="chip">Cable Ethernet y Wi-Fi</span>
+                </div>
+              </div>
+
+              <div class="stage-panel" data-panel="safety">
+                <div>
+                  <h3>Transparencia total: jamás te van a banear</h3>
+                  <p>
+                    WinSpeed no es un hack ni modifica nada dentro de tus juegos. Únicamente ajusta configuraciones oficiales que ya vienen dentro de Windows y tu tarjeta de red.
+                  </p>
+                  <ul class="check-list">
+                    <li>
+                      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+                      <span><strong>Cero drivers raros ni inyección:</strong> no usa WinDivert, no lee memoria de los juegos y no toca ningún archivo de Steam o Epic.</span>
+                    </li>
+                    <li>
+                      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+                      <span><strong>Instalación limpia y cerrada:</strong> solo instala el programa compilado y su desinstalador, sin archivos sueltos ni procesos ocultos.</span>
+                    </li>
+                    <li>
+                      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+                      <span><strong>Vuelve a fábrica cuando quieras:</strong> guarda tu estado original automáticamente antes del primer clic para deshacer todo al instante.</span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="stage-chips">
+                  <span class="chip">Easy Anti-Cheat OK</span>
+                  <span class="chip">BattlEye OK</span>
+                  <span class="chip">ACE Anti-Cheat OK</span>
+                  <span class="chip">Riot Vanguard OK</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIVE PRICING & PLANS (SYNCED WITH SUPABASE + OFFICIAL BCV RATE) -->
+      <section id="planes" class="section">
+        <div class="container">
+          <div class="pricing-top">
+            <div class="section-head" style="margin-bottom: 0">
+              <div class="section-kicker">PLANES TRANSPARENTES</div>
+              <h2 class="section-title">Empieza gratis hoy, mejora a PRO cuando quieras</h2>
+              <p class="section-sub">
+                Descarga el programa sin pagar nada. Si quieres desbloquear todos los modos avanzados, puedes activar WinSpeed PRO directo desde la app.
+              </p>
+            </div>
+
+            <div class="cycle-switch" role="group" aria-label="Elegir frecuencia de pago">
+              <button type="button" id="cycle-monthly" class="cycle-btn">Mensual</button>
+              <button type="button" id="cycle-annual" class="cycle-btn active">Anual</button>
+            </div>
+          </div>
+
+          <div class="pricing-grid">
+            <!-- FREE PLAN -->
+            <div class="plan-card">
+              <div>
+                <div class="plan-header">
+                  <div>
+                    <h3 class="plan-name">Plan Gratuito</h3>
+                    <p class="plan-tagline">Para probar resultados reales sin tarjeta ni compromisos.</p>
+                  </div>
+                  <div class="plan-price-wrap">
+                    <span class="price-main">$0</span>
+                    <span class="price-unit">para siempre</span>
+                  </div>
+                </div>
+
+                <ul class="check-list">
+                  <li>
+                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span>Medición real Antes vs. Después (velocidad y ping en vivo)</span>
+                  </li>
+                  <li>
+                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span>Elección automática del DNS más rápido para tu zona</span>
+                  </li>
+                  <li>
+                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span>Módulo completo <strong>Mi PC y Limpieza</strong> (RAM, GPU, discos, papelera y copia de seguridad)</span>
+                  </li>
+                  <li>
+                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span>Prioridad esencial para 1 juego y diagnóstico de ruta en 3 paradas</span>
+                  </li>
+                  <li>
+                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span>Manual paso a paso y restauración de fábrica</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="plan-footer">
+                <a
+                  href="./downloads/WinSpeed_Pro_2.0.0_Setup.exe"
+                  download="WinSpeed_Pro_2.0.0_Setup.exe"
+                  class="btn btn-secondary btn-lg js-download-btn"
+                >
+                  Descargar Plan Gratuito
+                </a>
+              </div>
+            </div>
+
+            <!-- PRO PLAN -->
+            <div class="plan-card plan-pro">
+              <div>
+                <div class="plan-header">
+                  <div>
+                    <div style="display: flex; align-items: center; gap: 9px; margin-bottom: 4px">
+                      <h3 class="plan-name" style="margin: 0">WinSpeed PRO</h3>
+                      <span id="pro-offer-pill" class="pill-free">RECOMENDADO</span>
+                    </div>
+                    <p class="plan-tagline">Máxima estabilidad en gaming competitivo, Discord y trabajo diario.</p>
+                  </div>
+
+                  <div class="plan-price-wrap">
+                    <span id="price-old" class="price-old"></span>
+                    <span id="price-main" class="price-main">$39.99</span>
+                    <span id="price-unit" class="price-unit">USD / año</span>
+                  </div>
+                </div>
+
+                <!-- Live Official BCV Rate Box -->
+                <div class="bcv-box">
+                  <div>
+                    <span class="bcv-label">Referencia Pago Móvil (Tasa oficial BCV en vivo)</span>
+                    <span id="bcv-rate-note" class="bcv-sub">Consultando tasa oficial del día...</span>
+                  </div>
+                  <span id="bcv-amount" class="bcv-amount">Bs. --</span>
+                </div>
+
+                <ul class="check-list">
+                  <li>
+                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span><strong>Los 14 ajustes completos</strong> de tarjeta de red, estabilidad y prioridad en Windows</span>
+                  </li>
+                  <li>
+                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span><strong>Modo Gaming + Discord Voz</strong> para jugar y hablar sin tirones ni cortes</span>
+                  </li>
+                  <li>
+                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span><strong>Modo Trabajo y Streaming</strong> para OBS, Zoom, Meet y navegación diaria</span>
+                  </li>
+                  <li>
+                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span><strong>Juegos ilimitados</strong> con auto-detección de instalados y selector de cualquier .exe</span>
+                  </li>
+                  <li>
+                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span>Prueba completa de saturación de línea y asistente de Ruta Rápida Internacional (WARP)</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="plan-footer">
+                <a
+                  href="./downloads/WinSpeed_Pro_2.0.0_Setup.exe"
+                  download="WinSpeed_Pro_2.0.0_Setup.exe"
+                  class="btn btn-primary btn-lg js-download-btn"
+                >
+                  Descargar y Activar PRO en la App
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Payment Methods Strip -->
+          <div class="pay-methods-strip">
+            <div style="font-size: 13px; color: #93a0b4">
+              <strong style="color: #eef2f7">Métodos de pago disponibles dentro de la app</strong>
+              <span style="display: block; font-size: 12px; color: #64748b">
+                Subes la captura de tu pago y recibes la activación PRO en tiempo real.
+              </span>
+            </div>
+            <div id="payment-methods-list" class="pay-methods-list">
+              <span class="pay-pill">Pago Móvil (Tasa BCV)</span>
+              <span class="pay-pill">Binance Pay (USDT)</span>
+              <span class="pay-pill">Zelle</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-STEP INSTALL -->
+      <section id="instalar" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">INSTALACIÓN LIMPIA EN 30 SEGUNDOS</div>
+            <h2 class="section-title">Sin configuraciones complicadas ni archivos basura</h2>
+          </div>
+
+          <div class="install-grid">
+            <div class="install-step">
+              <span class="step-num">PASO 1</span>
+              <h3>Descarga el instalador (2.1 MB)</h3>
+              <p>
+                Baja <code>WinSpeed_Pro_2.0.0_Setup.exe</code> desde esta página. Pesa menos que una foto y no trae publicidad ni programas extra.
+              </p>
+            </div>
+
+            <div class="install-step">
+              <span class="step-num">PASO 2</span>
+              <h3>Sigue el asistente en español</h3>
+              <p>
+                Elige si quieres crear acceso directo en el Escritorio y en el Menú Inicio. En 5 segundos queda instalado en tu Windows 10 u 11.
+              </p>
+            </div>
+
+            <div class="install-step">
+              <span class="step-num">PASO 3</span>
+              <h3>Inicia sesión y optimiza en 1 clic</h3>
+              <p>
+                Entra con tu correo o con Google, pulsa <strong>"Optimizar y Medir Mejora"</strong> y comprueba tu tabla real de Antes vs. Después.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">PREGUNTAS FRECUENTES</div>
+            <h2 class="section-title">Resolvemos tus dudas antes de descargar</h2>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item open">
+              <button type="button" class="faq-trigger" aria-expanded="true">
+                <span>¿Me pueden banear en War Thunder, Escape from Tarkov, Arena Breakout o Valorant?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div class="faq-answer">
+                No. WinSpeed nunca lee ni modifica la memoria ni los archivos de ningún juego, ni instala drivers interceptores de paquetes. Solo aplica configuraciones estándar de Windows y de tu tarjeta de red, por lo que es 100% seguro con Easy Anti-Cheat, BattlEye, ACE y Vanguard.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>¿Por qué Windows puede mostrar un aviso azul (SmartScreen) al abrir el instalador?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div class="faq-answer">
+                Cuando un programa de Windows es nuevo y todavía está acumulando historial de descargas en Microsoft, SmartScreen muestra una pantalla preventiva. Solo haz clic en <strong>"Más información"</strong> y luego en <strong>"Ejecutar de todas formas"</strong> para iniciar el asistente oficial de Old Studio.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>¿Consume memoria RAM o me baja FPS en PCs de 8 GB o 16 GB?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div class="faq-answer">
+                Está construido de forma nativa en Rust para ocupar muy pocos recursos. Además incluye el módulo gratuito <strong>Mi PC y Limpieza</strong> para liberar memoria RAM y limpiar temporales antes de abrir tu juego, e incluso puedes cerrar WinSpeed una vez aplicadas las mejoras de Windows porque los cambios quedan guardados.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>¿Cómo pago WinSpeed PRO desde Venezuela u otro país?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div class="faq-answer">
+                Dentro de la app puedes elegir <strong>Pago Móvil</strong> (calculado automáticamente a la tasa oficial BCV del día), Binance Pay, Zelle o los métodos activos en tienda. Subes la captura del pago en el modal de la app y, al verificarse, tu cuenta PRO se activa al instante con una notificación en tiempo real.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>¿Puedo deshacer todo y dejar mi PC exactamente como venía de fábrica?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div class="faq-answer">
+                Sí. Antes de aplicar cualquier optimización de red, WinSpeed guarda automáticamente la configuración original de tu Windows. Puedes pulsar <strong>"Restaurar todo"</strong> en cualquier momento, y además cuentas con botón directo para crear un Punto de Restauración de Windows.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>¿Qué instala exactamente en mi computadora?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div class="faq-answer">
+                Únicamente dos archivos en <code>C:\Program Files\WinSpeed Pro</code>: la aplicación compilada <code>WinSpeed Pro.exe</code> y su desinstalador limpio. Cero publicidad, cero procesos ocultos al desinstalar.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL CTA -->
+      <section class="closing-cta">
+        <div class="container">
+          <div class="closing-box">
+            <div>
+              <h2>Comprueba el Antes y Después en tu propia PC</h2>
+              <p>
+                Descarga WinSpeed Pro gratis ahora mismo. Instala en 30 segundos y mira con números reales cómo mejora tu conexión.
+              </p>
+            </div>
+            <a
+              href="./downloads/WinSpeed_Pro_2.0.0_Setup.exe"
+              download="WinSpeed_Pro_2.0.0_Setup.exe"
+              class="btn btn-primary btn-lg js-download-btn"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Descargar WinSpeed Pro v2.0</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER (Single clean Old Studio credit) -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© 2026–2027 WinSpeed Pro · Desarrollado por <strong style="color: #cbd5e1">Old Studio</strong></span>
+        <span class="mono" style="font-size: 11.5px">Windows 10 / 11 (64-bit) · Instalador oficial v2.0.0</span>
+      </div>
+    </footer>
+
+    <!-- Download feedback toast -->
+    <div id="dl-toast" class="dl-toast" role="status" aria-live="polite">
+      <strong>Descarga iniciada · WinSpeed_Pro_2.0.0_Setup.exe</strong>
+      <p>
+        Abre el archivo al terminar (2.1 MB). Si Windows SmartScreen pregunta por ser app nueva, pulsa <em>Más información → Ejecutar de todas formas</em>.
+      </p>
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
