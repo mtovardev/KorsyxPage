@@ -1,7 +1,7 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "releasedAt": "2026-12-04",
-  "notes": "Nueva Radiografía 3D de Hardware (PRO), Bloqueador de Servidores Lejanos (ABI/Tarkov/War Thunder), Ajustes (Modo Claro/Oscuro, 8 idiomas, inicio con Windows), icono HD nítido y test preciso para fibra de 600+ Mbps.",
+  "notes": "Modo Claro rediseñado sin recuadros oscuros, Radiografía 3D con piezas metálicas detalladas (resaltado verde solo al seleccionar), Rutas y Servidores en PRO, icono HD actualizado automáticamente en el Escritorio y Ajustes limpios desde el header.",
   "downloadUrl": "https://mtovardev.github.io/WinSpeedDownload/downloads/WinSpeed_Pro_Setup.exe",
   "mandatory": false
 }
