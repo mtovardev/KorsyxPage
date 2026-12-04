@@ -1,6 +1,6 @@
-# WinSpeed Pro — Página Oficial de Descarga
+# Korsyx — Página Oficial de Descarga
 
-Landing page oficial de **WinSpeed Pro** (Windows 10/11), sincronizada en tiempo real con precios, promociones y tasa oficial BCV.
+Landing page oficial de **Korsyx** (anteriormente WinSpeed Pro), optimizador de red, juegos y diagnóstico 3D de PC para Windows 10/11 por **Old Studio**.
 
 - **Sitio en vivo (GitHub Pages):** `https://mtovardev.github.io/WinSpeedDownload/`
-- **Instalador incluido:** `downloads/WinSpeed_Pro_Setup.exe` (2.1 MB, firmado digitalmente por Old Studio).
+- **Instalador oficial:** `downloads/Korsyx_Setup.exe` (8 idiomas, firmado digitalmente por Old Studio).

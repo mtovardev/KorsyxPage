@@ -1,7 +1,7 @@
 {
-  "version": "2.2.0",
+  "version": "2.3.0",
   "releasedAt": "2026-12-04",
-  "notes": "Modo Claro rediseñado sin recuadros oscuros, Radiografía 3D con piezas metálicas detalladas (resaltado verde solo al seleccionar), Rutas y Servidores en PRO, icono HD actualizado automáticamente en el Escritorio y Ajustes limpios desde el header.",
-  "downloadUrl": "https://mtovardev.github.io/WinSpeedDownload/downloads/WinSpeed_Pro_Setup.exe",
+  "notes": "Ahora nos llamamos Korsyx (migración automática limpia). Nuevo inicio de sesión con Discord y Google, Modo Claro perfeccionado al 100%, instancia única (sin ventanas ni iconos duplicados), panel Mi Suscripción y Renovación, modal de actualización en vivo cada 5 min y Manual de Uso actualizado.",
+  "downloadUrl": "https://mtovardev.github.io/WinSpeedDownload/downloads/Korsyx_Setup.exe",
   "mandatory": false
 }

@@ -1,5 +1,5 @@
 /* ============================================================================
-   WinSpeed Pro — Official Landing Page Interactive Logic
+   Korsyx — Official Landing Page Interactive Logic
    - Real-time Hero Before/After Ping Telemetry Simulator
    - Live Supabase Pricing, Scheduled Promo Banner + Countdown & Payment Methods
    - Live Official BCV USD -> Bs Exchange Rate (Venezuela)
@@ -331,8 +331,8 @@
     if (elDlLabel) {
       elDlLabel.textContent =
         val === 1
-          ? "persona ya descargó WinSpeed Pro"
-          : "personas ya descargaron WinSpeed Pro";
+          ? "persona ya descargó Korsyx"
+          : "personas ya descargaron Korsyx";
     }
   }
 
