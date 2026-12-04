@@ -1,7 +1,7 @@
 {
-  "version": "2.0.0",
-  "releasedAt": "2026-12-03",
-  "notes": "Minimizado automático a la bandeja de Windows al cerrar, avisos de actualización integrados, Mi PC y Limpieza gratis y tasa oficial BCV.",
+  "version": "2.1.0",
+  "releasedAt": "2026-12-04",
+  "notes": "Nueva Radiografía 3D de Hardware (PRO), Bloqueador de Servidores Lejanos (ABI/Tarkov/War Thunder), Ajustes (Modo Claro/Oscuro, 8 idiomas, inicio con Windows), icono HD nítido y test preciso para fibra de 600+ Mbps.",
   "downloadUrl": "https://mtovardev.github.io/WinSpeedDownload/downloads/WinSpeed_Pro_Setup.exe",
   "mandatory": false
 }
