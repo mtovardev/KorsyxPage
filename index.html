@@ -24,6 +24,9 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <!-- Smooth Top Scroll Progress Indicator -->
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
     <!-- Subtle December-only Snowfall Overlay -->
     <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
@@ -52,13 +55,14 @@
             <circle cx="54" cy="28" r="3.2" fill="#E6FFF4" />
           </svg>
           <span>KORSYX</span>
-          <span class="brand-ver">v2.3</span>
+          <span class="brand-ver">v2.4</span>
         </a>
 
         <nav id="main-nav" class="nav-links" aria-label="Navegación principal">
           <a href="#como-funciona">Cómo funciona</a>
           <a href="#modulos">Juegos y PC</a>
           <a href="#planes">Planes</a>
+          <a href="#actualizaciones">Novedades</a>
           <a href="#instalar">Instalación</a>
           <a href="#faq">Preguntas</a>
         </nav>
@@ -578,8 +582,137 @@
         </div>
       </section>
 
+      <!-- LIVE VERIFIED REVIEWS (Auto-shown when approved from Admin Panel) -->
+      <section id="opiniones" class="section" style="display: none">
+        <div class="container">
+          <div class="section-head reveal">
+            <div class="section-kicker">OPINIONES VERIFICADAS</div>
+            <h2 class="section-title">Lo que dicen quienes ya usan Korsyx</h2>
+            <p class="section-sub" id="reviews-summary-sub">
+              Reseñas enviadas directamente desde la aplicación por usuarios reales tras probar Korsyx en su propia PC.
+            </p>
+          </div>
+          <div id="reviews-grid" class="reviews-grid"></div>
+        </div>
+      </section>
+
+      <!-- NON-TECHNICAL EVOLUTION TIMELINE -->
+      <section id="actualizaciones" class="section section-alt">
+        <div class="container">
+          <div class="section-head reveal">
+            <div class="section-kicker">EVOLUCIÓN CONTINUA</div>
+            <h2 class="section-title">Historial de actualizaciones de Korsyx</h2>
+            <p class="section-sub">
+              Escuchamos a nuestra comunidad y lanzamos mejoras constantes para que tu experiencia sea cada vez más rápida, clara y estable.
+            </p>
+          </div>
+
+          <div class="timeline" id="updates-timeline">
+            <div class="timeline-rail" aria-hidden="true">
+              <div class="timeline-rail-fill" id="timeline-rail-fill"></div>
+            </div>
+
+            <article class="timeline-item is-latest reveal">
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="timeline-card">
+                <div class="timeline-meta">
+                  <span class="timeline-ver">v2.4</span>
+                  <span class="timeline-badge-new">VERSIÓN ACTUAL</span>
+                  <span class="timeline-date">Diciembre 2026</span>
+                </div>
+                <h3>Soporte directo, opiniones verificadas y notificaciones instantáneas</h3>
+                <p>
+                  Ahora puedes reportar cualquier duda o problema directamente desde la app y recibir la solución en tiempo real. Además rediseñamos las notificaciones en una ventana desplegable súper limpia junto a la campanita y sumamos un espacio para compartir tu opinión tras usar el programa.
+                </p>
+                <div class="timeline-tags">
+                  <span>Centro de notificaciones desplegable</span>
+                  <span>Tickets de soporte en vivo</span>
+                  <span>Opiniones verificadas</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal">
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="timeline-card">
+                <div class="timeline-meta">
+                  <span class="timeline-ver">v2.3</span>
+                  <span class="timeline-date">Diciembre 2026</span>
+                </div>
+                <h3>Nueva identidad Korsyx, acceso con Discord y Modo Claro renovado</h3>
+                <p>
+                  Evolucionamos a nuestro nombre oficial <strong>Korsyx</strong> con migración automática. Añadimos inicio de sesión rápido con <strong>Discord y Google</strong>, un Modo Claro de alto contraste impecable en cada pantalla, panel de control de vigencia de tu plan y ventana única para evitar íconos duplicados.
+                </p>
+                <div class="timeline-tags">
+                  <span>Login con Discord y Google</span>
+                  <span>Modo Claro perfeccionado</span>
+                  <span>Control de suscripción</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal">
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="timeline-card">
+                <div class="timeline-meta">
+                  <span class="timeline-ver">v2.2</span>
+                  <span class="timeline-date">Noviembre 2026</span>
+                </div>
+                <h3>Radiografía 3D de tu equipo, control de regiones y 8 idiomas</h3>
+                <p>
+                  Incorporamos una vista visual 3D interactiva para conocer la salud general de los componentes de tu PC o laptop en segundos, herramientas avanzadas para priorizar servidores más cercanos en juegos competitivos, selector de 8 idiomas y elección libre entre tema claro u oscuro.
+                </p>
+                <div class="timeline-tags">
+                  <span>Radiografía 3D</span>
+                  <span>Rutas y Servidores PRO</span>
+                  <span>Soporte en 8 idiomas</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal">
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="timeline-card">
+                <div class="timeline-meta">
+                  <span class="timeline-ver">v2.0</span>
+                  <span class="timeline-date">Octubre 2026</span>
+                </div>
+                <h3>Limpieza de PC gratuita y actualizaciones en 1 clic</h3>
+                <p>
+                  Sumamos el módulo gratuito <strong>Mi PC y Limpieza</strong> pensado para equipos de 8 y 16 GB, el minimizado silencioso junto al reloj para seguir cuidando tu partida sin estorbar y avisos automáticos cada vez que lanzamos una mejora.
+                </p>
+                <div class="timeline-tags">
+                  <span>Limpieza en 1 clic</span>
+                  <span>Minimizado en bandeja</span>
+                  <span>Actualizaciones automáticas</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal">
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="timeline-card">
+                <div class="timeline-meta">
+                  <span class="timeline-ver">v1.0</span>
+                  <span class="timeline-date">Lanzamiento inicial</span>
+                </div>
+                <h3>El comienzo: resultados visibles Antes y Después, sin riesgo de ban</h3>
+                <p>
+                  Nació con una idea clara: ayudar a jugadores y usuarios diarios a reducir tirones en partidas y llamadas de Discord de forma transparente, mostrando mediciones reales Antes vs. Después, 100% compatible con anti-cheats y totalmente reversible.
+                </p>
+                <div class="timeline-tags">
+                  <span>Comparativa Antes vs. Después</span>
+                  <span>Prioridad de juegos y Discord</span>
+                  <span>100% reversible</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- 3-STEP INSTALL + HONEST SAFETY / BROWSER / WINDOWS 11 GUIDE -->
-      <section id="instalar" class="section section-alt">
+      <section id="instalar" class="section">
         <div class="container">
           <div class="section-head">
             <div class="section-kicker">INSTALACIÓN LIMPIA Y 100% LIBRE DE VIRUS</div>
@@ -731,7 +864,7 @@
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
-              <span>Descargar Korsyx v2.3</span>
+              <span>Descargar Korsyx v2.4</span>
             </a>
           </div>
         </div>
@@ -742,7 +875,7 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <span>© 2026–2027 Korsyx · Desarrollado por <strong style="color: #cbd5e1">Old Studio</strong></span>
-        <span class="mono" style="font-size: 11.5px">Windows 10 / 11 (64-bit) · Instalador oficial v2.3.0 · 8 idiomas</span>
+        <span class="mono" style="font-size: 11.5px">Windows 10 / 11 (64-bit) · Instalador oficial v2.4.0 · 8 idiomas</span>
       </div>
     </footer>
 

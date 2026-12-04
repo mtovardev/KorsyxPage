@@ -1,7 +1,7 @@
 {
-  "version": "2.3.0",
+  "version": "2.4.0",
   "releasedAt": "2026-12-04",
-  "notes": "Ahora nos llamamos Korsyx (migración automática limpia). Nuevo inicio de sesión con Discord y Google, Modo Claro perfeccionado al 100%, instancia única (sin ventanas ni iconos duplicados), panel Mi Suscripción y Renovación, modal de actualización en vivo cada 5 min y Manual de Uso actualizado.",
+  "notes": "Nuevo centro de notificaciones desplegable junto a la campanita, módulo Soporte y Tickets para reportar bugs con respuesta directa en vivo, y sistema de opiniones verificadas tras 30 minutos de uso.",
   "downloadUrl": "https://mtovardev.github.io/KorsyxPage/downloads/Korsyx_Setup.exe",
   "mandatory": false
 }

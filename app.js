@@ -643,6 +643,162 @@
   window.setInterval(renderPricingAndPromo, 1000);
 
   // ---------------------------------------------------------------------------
+  // 5B. LIVE VERIFIED USER REVIEWS (APPROVED FROM ADMIN PANEL)
+  // ---------------------------------------------------------------------------
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  async function fetchVerifiedReviews() {
+    const section = document.getElementById("opiniones");
+    const grid = document.getElementById("reviews-grid");
+    const summarySub = document.getElementById("reviews-summary-sub");
+    if (!section || !grid) return;
+
+    try {
+      const r = await fetch(
+        `${SUPABASE_URL}/rest/v1/user_feedback?is_public=eq.true&select=user_name,rating,comment,created_at&order=created_at.desc&limit=6`,
+        {
+          headers: {
+            apikey: SUPABASE_ANON,
+            Authorization: `Bearer ${SUPABASE_ANON}`,
+          },
+        }
+      );
+      if (!r.ok) return;
+      const rows = await r.json();
+      if (!Array.isArray(rows) || rows.length === 0) return;
+
+      const avg =
+        rows.reduce((acc, item) => acc + Number(item.rating || 5), 0) / rows.length;
+      if (summarySub) {
+        summarySub.textContent = `Promedio de ${avg.toFixed(1)}/5 basado en opiniones reales enviadas directamente desde Korsyx.`;
+      }
+
+      grid.innerHTML = rows
+        .map((rev, idx) => {
+          const starsCount = Math.max(1, Math.min(5, Math.round(Number(rev.rating || 5))));
+          const stars = "★".repeat(starsCount) + "☆".repeat(5 - starsCount);
+          const dateLabel = rev.created_at
+            ? new Date(rev.created_at).toLocaleDateString("es-VE", {
+                month: "short",
+                year: "numeric",
+              })
+            : "";
+          const body = rev.comment
+            ? `"${escapeHtml(rev.comment)}"`
+            : "Recomendado tras probar el rendimiento en Windows.";
+          return `
+            <article class="review-card reveal" style="transition-delay: ${Math.min(idx * 70, 350)}ms">
+              <div>
+                <div class="review-top">
+                  <span class="review-stars" aria-label="${starsCount} de 5 estrellas">${stars}</span>
+                  <span class="review-verified">VERIFICADO</span>
+                </div>
+                <p class="review-text" style="margin-top: 12px">${body}</p>
+              </div>
+              <div class="review-author">
+                <strong>${escapeHtml(rev.user_name || "Usuario")}</strong>
+                <span>${escapeHtml(dateLabel)}</span>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      section.style.display = "block";
+      observeReveals(grid.querySelectorAll(".reveal"));
+    } catch {
+      /* keep hidden cleanly when migration not yet applied */
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // 5C. PROFESSIONAL SCROLL PROGRESS BAR, REVEAL OBSERVER & TIMELINE FILL
+  // ---------------------------------------------------------------------------
+  const scrollProgressEl = document.getElementById("scroll-progress");
+  const timelineEl = document.getElementById("updates-timeline");
+  const timelineFillEl = document.getElementById("timeline-rail-fill");
+
+  let revealObserver = null;
+  function observeReveals(nodes) {
+    if (!nodes || !nodes.length) return;
+    if (!("IntersectionObserver" in window)) {
+      nodes.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+      );
+    }
+    nodes.forEach((el) => revealObserver.observe(el));
+  }
+
+  // Auto-tag cards, heads, steps, trust box, FAQ items & closing box for smooth staggered entrance
+  const autoRevealGroups = [
+    ".section-head",
+    ".cards-3 .card",
+    ".feature-layout",
+    ".pricing-grid .plan-card",
+    ".pay-methods-strip",
+    ".install-grid .install-step",
+    ".trust-box",
+    ".timeline-item",
+    ".faq-list .faq-item",
+    ".closing-box",
+  ];
+  autoRevealGroups.forEach((selector) => {
+    const els = document.querySelectorAll(selector);
+    els.forEach((el, idx) => {
+      if (!el.classList.contains("reveal")) {
+        el.classList.add("reveal");
+      }
+      if (els.length > 1 && idx > 0) {
+        el.style.transitionDelay = `${Math.min(idx * 65, 280)}ms`;
+      }
+    });
+  });
+  observeReveals(document.querySelectorAll(".reveal"));
+  fetchVerifiedReviews();
+
+  function updateScrollDecorations() {
+    const doc = document.documentElement;
+    const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+    if (scrollProgressEl) {
+      scrollProgressEl.style.width = `${pct.toFixed(1)}%`;
+    }
+
+    if (timelineEl && timelineFillEl) {
+      const rect = timelineEl.getBoundingClientRect();
+      const viewAnchor = window.innerHeight * 0.65;
+      const progress = Math.min(
+        1,
+        Math.max(0, (viewAnchor - rect.top) / Math.max(1, rect.height))
+      );
+      timelineFillEl.style.height = `${(progress * 100).toFixed(1)}%`;
+    }
+  }
+
+  window.addEventListener("scroll", updateScrollDecorations, { passive: true });
+  window.addEventListener("resize", updateScrollDecorations, { passive: true });
+  updateScrollDecorations();
+
+  // ---------------------------------------------------------------------------
   // 6. SUBTLE DECEMBER-ONLY SNOWFALL (Strict month === 11, low CPU)
   // ---------------------------------------------------------------------------
   const snowCanvas = document.getElementById("snow-canvas");
