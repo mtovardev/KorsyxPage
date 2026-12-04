@@ -1,7 +1,7 @@
 {
-  "version": "2.5.0",
+  "version": "2.5.1",
   "releasedAt": "2026-12-04",
-  "notes": "Selector de país y moneda en Ajustes y Planes (EE.UU., Europa en EUR y toda Latinoamérica con conversión automática), métodos de pago filtrados por región y mejoras de rendimiento para equipos de 8, 16, 32 GB+ de RAM.",
+  "notes": "Mis Juegos inicia limpio para que elijas solo los tuyos, selector de país y moneda integrado en el encabezado de la web, y actualizador con respaldo anti-404.",
   "downloadUrl": "https://mtovardev.github.io/KorsyxPage/downloads/Korsyx_Setup.exe",
   "mandatory": false
 }

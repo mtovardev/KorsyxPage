@@ -21,7 +21,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=251" />
   </head>
   <body>
     <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
@@ -64,6 +64,36 @@
         </nav>
 
         <div class="header-actions">
+          <div class="header-currency-pill" title="País y moneda">
+            <svg class="header-currency-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <select id="country-currency-select" class="header-currency-select" aria-label="Elegir país y moneda">
+              <option value="VE">Venezuela (Bs.)</option>
+              <option value="US">EE.UU. (USD)</option>
+              <option value="EU">Europa (EUR €)</option>
+              <option value="MX">México (MXN)</option>
+              <option value="CO">Colombia (COP)</option>
+              <option value="PE">Perú (PEN)</option>
+              <option value="AR">Argentina (ARS)</option>
+              <option value="CL">Chile (CLP)</option>
+              <option value="BR">Brasil (BRL)</option>
+              <option value="UY">Uruguay (UYU)</option>
+              <option value="PY">Paraguay (PYG)</option>
+              <option value="BO">Bolivia (BOB)</option>
+              <option value="DO">Rep. Dom. (DOP)</option>
+              <option value="CR">Costa Rica (CRC)</option>
+              <option value="GT">Guatemala (GTQ)</option>
+              <option value="HN">Honduras (HNL)</option>
+              <option value="NI">Nicaragua (NIO)</option>
+              <option value="EC">Ecuador (USD)</option>
+              <option value="PA">Panamá (USD)</option>
+              <option value="SV">El Salvador (USD)</option>
+              <option value="INTL">Otro (USD)</option>
+            </select>
+          </div>
           <a
             href="./downloads/Korsyx_Setup.exe"
             download="Korsyx_Setup.exe"
@@ -440,37 +470,9 @@
               </p>
             </div>
 
-            <div class="pricing-controls">
-              <div class="country-select-wrap">
-                <label for="country-currency-select" class="sr-only">País y moneda</label>
-                <select id="country-currency-select" class="country-select" aria-label="Elegir país y moneda">
-                  <option value="VE">Venezuela (Bs. · BCV)</option>
-                  <option value="US">Estados Unidos (USD)</option>
-                  <option value="EU">Europa (EUR €)</option>
-                  <option value="MX">México (MXN)</option>
-                  <option value="CO">Colombia (COP)</option>
-                  <option value="PE">Perú (PEN)</option>
-                  <option value="AR">Argentina (ARS)</option>
-                  <option value="CL">Chile (CLP)</option>
-                  <option value="BR">Brasil (BRL)</option>
-                  <option value="UY">Uruguay (UYU)</option>
-                  <option value="PY">Paraguay (PYG)</option>
-                  <option value="BO">Bolivia (BOB)</option>
-                  <option value="DO">República Dominicana (DOP)</option>
-                  <option value="CR">Costa Rica (CRC)</option>
-                  <option value="GT">Guatemala (GTQ)</option>
-                  <option value="HN">Honduras (HNL)</option>
-                  <option value="NI">Nicaragua (NIO)</option>
-                  <option value="EC">Ecuador (USD)</option>
-                  <option value="PA">Panamá (USD)</option>
-                  <option value="SV">El Salvador (USD)</option>
-                  <option value="INTL">Otro país (USD)</option>
-                </select>
-              </div>
-              <div class="cycle-switch" role="group" aria-label="Elegir frecuencia de pago">
-                <button type="button" id="cycle-monthly" class="cycle-btn">Mensual</button>
-                <button type="button" id="cycle-annual" class="cycle-btn active">Anual</button>
-              </div>
+            <div class="cycle-switch" role="group" aria-label="Elegir frecuencia de pago">
+              <button type="button" id="cycle-monthly" class="cycle-btn">Mensual</button>
+              <button type="button" id="cycle-annual" class="cycle-btn active">Anual</button>
             </div>
           </div>
 
@@ -902,7 +904,7 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <span>© 2026–2027 Korsyx · Desarrollado por <strong style="color: #cbd5e1">Old Studio</strong></span>
-        <span class="mono" style="font-size: 11.5px">Windows 10 / 11 (64-bit) · Instalador oficial v2.5.0 · 8 idiomas</span>
+        <span class="mono" style="font-size: 11.5px">Windows 10 / 11 (64-bit) · Instalador oficial v2.5.1 · 8 idiomas</span>
       </div>
     </footer>
 
@@ -913,6 +915,6 @@
       </p>
     </div>
 
-    <script src="./app.js" defer></script>
+    <script src="./app.js?v=251" defer></script>
   </body>
 </html>
