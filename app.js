@@ -132,8 +132,9 @@
   function drawWave() {
     if (!ctx || !canvas) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const cssW = canvas.clientWidth || 500;
-    const cssH = canvas.clientHeight || 150;
+    const parentW = canvas.parentElement ? canvas.parentElement.clientWidth - 24 : 300;
+    const cssW = Math.max(220, canvas.clientWidth || parentW);
+    const cssH = canvas.clientHeight || 135;
     if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
       canvas.width = Math.round(cssW * dpr);
       canvas.height = Math.round(cssH * dpr);
