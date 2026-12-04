@@ -1,7 +1,7 @@
 {
-  "version": "2.4.0",
+  "version": "2.5.0",
   "releasedAt": "2026-12-04",
-  "notes": "Nuevo centro de notificaciones desplegable junto a la campanita, módulo Soporte y Tickets para reportar bugs con respuesta directa en vivo, y sistema de opiniones verificadas tras 30 minutos de uso.",
+  "notes": "Selector de país y moneda en Ajustes y Planes (EE.UU., Europa en EUR y toda Latinoamérica con conversión automática), métodos de pago filtrados por región y mejoras de rendimiento para equipos de 8, 16, 32 GB+ de RAM.",
   "downloadUrl": "https://mtovardev.github.io/KorsyxPage/downloads/Korsyx_Setup.exe",
   "mandatory": false
 }

@@ -1,21 +1,9 @@
-/* ============================================================================
-   Korsyx — Official Landing Page Interactive Logic
-   - Real-time Hero Before/After Ping Telemetry Simulator
-   - Live Supabase Pricing, Scheduled Promo Banner + Countdown & Payment Methods
-   - Live Official BCV USD -> Bs Exchange Rate (Venezuela)
-   - Feature Switcher, FAQ Accordion, Mobile Menu, December-only Snowfall
-   ============================================================================ */
-
 (() => {
   "use strict";
 
-  // Public read-only Supabase config (publishable anon key + RLS read-only tables)
   const SUPABASE_URL = "https://yopwrmnmzuuzpwdgemjx.supabase.co";
   const SUPABASE_ANON = "sb_publishable_Wlf0GifMQ5KUakT6pJcx5Q_jOXueRPZ";
 
-  // ---------------------------------------------------------------------------
-  // 1. LIVE INTERACTIVE BEFORE / AFTER PING SIMULATOR
-  // ---------------------------------------------------------------------------
   const PRESETS = {
     warthunder: {
       name: "War Thunder",
@@ -75,7 +63,7 @@
     if (isAfterMode) {
       return Math.max(18, p.ping + (Math.random() - 0.5) * (p.jitter * 1.9));
     }
-    // Before mode: erratic spikes
+
     const spike = Math.random() < 0.24 ? 22 + Math.random() * 44 : 0;
     return Math.max(30, p.ping + (Math.random() - 0.5) * p.jitter * 1.6 + spike);
   }
@@ -150,7 +138,6 @@
     const plotH = cssH - padTop - padBottom;
     const maxMs = 170;
 
-    // Grid lines
     ctx.strokeStyle = "rgba(148, 163, 184, 0.1)";
     ctx.lineWidth = 1;
     ctx.font = '10px "JetBrains Mono", monospace';
@@ -165,7 +152,6 @@
       ctx.fillText(`${ms}ms`, 2, y + 3);
     });
 
-    // Optimal threshold line (60ms)
     const yOpt = padTop + plotH - (60 / maxMs) * plotH;
     ctx.save();
     ctx.setLineDash([4, 4]);
@@ -199,14 +185,12 @@
     ctx.lineJoin = "round";
     ctx.stroke();
 
-    // Fill area under line
     ctx.lineTo(padLeft + plotW, padTop + plotH);
     ctx.lineTo(padLeft, padTop + plotH);
     ctx.closePath();
     ctx.fillStyle = grad;
     ctx.fill();
 
-    // Leading live pulse dot
     const lastVal = Math.min(maxMs, Math.max(0, waveBuffer[waveBuffer.length - 1]));
     const lastX = padLeft + plotW;
     const lastY = padTop + plotH - (lastVal / maxMs) * plotH;
@@ -248,7 +232,6 @@
   renderMetrics();
   drawWave();
 
-  // Smooth wave tick every 260ms + live RX/TX traffic micro-updates
   window.setInterval(() => {
     if (document.hidden) return;
     waveBuffer.push(samplePoint());
@@ -265,9 +248,6 @@
 
   window.addEventListener("resize", drawWave);
 
-  // ---------------------------------------------------------------------------
-  // 2. INTERACTIVE MODULE SHOWCASE TABS
-  // ---------------------------------------------------------------------------
   document.querySelectorAll(".feature-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
       const target = tab.dataset.stage;
@@ -280,9 +260,6 @@
     });
   });
 
-  // ---------------------------------------------------------------------------
-  // 3. FAQ ACCORDION & MOBILE NAV
-  // ---------------------------------------------------------------------------
   document.querySelectorAll(".faq-trigger").forEach((trigger) => {
     trigger.addEventListener("click", () => {
       const item = trigger.closest(".faq-item");
@@ -315,9 +292,6 @@
     });
   }
 
-  // ---------------------------------------------------------------------------
-  // 4. REAL-TIME VERIFIED DOWNLOAD COUNTER (SUPABASE) + FEEDBACK TOAST
-  // ---------------------------------------------------------------------------
   const dlToast = document.getElementById("dl-toast");
   const elDlNum = document.getElementById("dl-counter-num");
   const elDlLabel = document.getElementById("dl-counter-label");
@@ -355,7 +329,7 @@
         }
       }
     } catch {
-      /* fallback below */
+
     }
     const localVal = Number(localStorage.getItem("ws_dl_count") || "0");
     renderDownloadCounter(Number.isFinite(localVal) ? localVal : 0);
@@ -371,7 +345,7 @@
     try {
       localStorage.setItem("ws_dl_count", String(optimistic));
     } catch {
-      /* ignore */
+
     }
 
     try {
@@ -391,7 +365,7 @@
         }
       }
     } catch {
-      /* keep optimistic count */
+
     }
   }
 
@@ -407,9 +381,94 @@
     });
   });
 
-  // ---------------------------------------------------------------------------
-  // 5. LIVE PRICING + SCHEDULED PROMO COUNTDOWN (SUPABASE) + OFFICIAL BCV RATE
-  // ---------------------------------------------------------------------------
+  const COUNTRY_MAP = {
+    VE: { code: "VE", name: "Venezuela", currency: "VES", symbol: "Bs.", locale: "es-VE", decimals: 2, mode: "usd_plus_local", useBcv: true },
+    US: { code: "US", name: "Estados Unidos", currency: "USD", symbol: "$", locale: "en-US", decimals: 2, mode: "direct_usd" },
+    EU: { code: "EU", name: "Europa", currency: "EUR", symbol: "€", locale: "es-ES", decimals: 2, mode: "direct_eur" },
+    MX: { code: "MX", name: "México", currency: "MXN", symbol: "MX$", locale: "es-MX", decimals: 2, mode: "usd_plus_local" },
+    CO: { code: "CO", name: "Colombia", currency: "COP", symbol: "COP $", locale: "es-CO", decimals: 0, mode: "usd_plus_local" },
+    PE: { code: "PE", name: "Perú", currency: "PEN", symbol: "S/", locale: "es-PE", decimals: 2, mode: "usd_plus_local" },
+    AR: { code: "AR", name: "Argentina", currency: "ARS", symbol: "ARS $", locale: "es-AR", decimals: 0, mode: "usd_plus_local" },
+    CL: { code: "CL", name: "Chile", currency: "CLP", symbol: "CLP $", locale: "es-CL", decimals: 0, mode: "usd_plus_local" },
+    BR: { code: "BR", name: "Brasil", currency: "BRL", symbol: "R$", locale: "pt-BR", decimals: 2, mode: "usd_plus_local" },
+    UY: { code: "UY", name: "Uruguay", currency: "UYU", symbol: "$U", locale: "es-UY", decimals: 2, mode: "usd_plus_local" },
+    PY: { code: "PY", name: "Paraguay", currency: "PYG", symbol: "₲", locale: "es-PY", decimals: 0, mode: "usd_plus_local" },
+    BO: { code: "BO", name: "Bolivia", currency: "BOB", symbol: "Bs.", locale: "es-BO", decimals: 2, mode: "usd_plus_local" },
+    DO: { code: "DO", name: "República Dominicana", currency: "DOP", symbol: "RD$", locale: "es-DO", decimals: 2, mode: "usd_plus_local" },
+    CR: { code: "CR", name: "Costa Rica", currency: "CRC", symbol: "₡", locale: "es-CR", decimals: 0, mode: "usd_plus_local" },
+    GT: { code: "GT", name: "Guatemala", currency: "GTQ", symbol: "Q", locale: "es-GT", decimals: 2, mode: "usd_plus_local" },
+    HN: { code: "HN", name: "Honduras", currency: "HNL", symbol: "L", locale: "es-HN", decimals: 2, mode: "usd_plus_local" },
+    NI: { code: "NI", name: "Nicaragua", currency: "NIO", symbol: "C$", locale: "es-NI", decimals: 2, mode: "usd_plus_local" },
+    EC: { code: "EC", name: "Ecuador", currency: "USD", symbol: "$", locale: "es-EC", decimals: 2, mode: "direct_usd" },
+    PA: { code: "PA", name: "Panamá", currency: "USD", symbol: "$", locale: "es-PA", decimals: 2, mode: "direct_usd" },
+    SV: { code: "SV", name: "El Salvador", currency: "USD", symbol: "$", locale: "es-SV", decimals: 2, mode: "direct_usd" },
+    INTL: { code: "INTL", name: "Otro país", currency: "USD", symbol: "$", locale: "en-US", decimals: 2, mode: "direct_usd" },
+  };
+
+  const DEFAULT_FX = {
+    USD: 1,
+    EUR: 0.92,
+    MXN: 20.1,
+    COP: 4300,
+    PEN: 3.75,
+    ARS: 1050,
+    CLP: 960,
+    BRL: 5.8,
+    UYU: 42.5,
+    PYG: 7800,
+    BOB: 6.91,
+    DOP: 60.5,
+    CRC: 510,
+    GTQ: 7.72,
+    HNL: 25.3,
+    NIO: 36.8,
+  };
+
+  function detectInitialCountryCode() {
+    const saved = localStorage.getItem("korsyx_country");
+    if (saved && COUNTRY_MAP[saved]) return saved;
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      if (tz.includes("Caracas")) return "VE";
+      if (tz.includes("Mexico") || tz.includes("Monterrey") || tz.includes("Tijuana")) return "MX";
+      if (tz.includes("Bogota")) return "CO";
+      if (tz.includes("Lima")) return "PE";
+      if (tz.includes("Argentina") || tz.includes("Buenos_Aires")) return "AR";
+      if (tz.includes("Santiago")) return "CL";
+      if (tz.includes("Sao_Paulo") || tz.includes("Fortaleza")) return "BR";
+      if (tz.includes("Montevideo")) return "UY";
+      if (tz.includes("Asuncion")) return "PY";
+      if (tz.includes("La_Paz")) return "BO";
+      if (tz.includes("Santo_Domingo")) return "DO";
+      if (tz.includes("Costa_Rica")) return "CR";
+      if (tz.includes("Guatemala")) return "GT";
+      if (tz.includes("Tegucigalpa")) return "HN";
+      if (tz.includes("Managua")) return "NI";
+      if (tz.includes("Guayaquil")) return "EC";
+      if (tz.includes("Panama")) return "PA";
+      if (tz.includes("El_Salvador")) return "SV";
+      if (tz.startsWith("Europe/")) return "EU";
+      if (tz.includes("New_York") || tz.includes("Chicago") || tz.includes("Los_Angeles")) return "US";
+    } catch {
+      return "VE";
+    }
+    return "VE";
+  }
+
+  function isVenezuelaOnlyMethod(name, subtitle) {
+    const hay = `${name || ""} ${subtitle || ""}`;
+    return /pago\s*m[oó]vil|kontigo|bol[ií]var|\bves\b/i.test(hay);
+  }
+
+  function formatCountryMoney(val, c) {
+    const num = val.toLocaleString(c.locale, {
+      minimumFractionDigits: c.decimals,
+      maximumFractionDigits: c.decimals,
+    });
+    const noSpace = ["$", "MX$", "COP $", "ARS $", "CLP $", "€", "S/", "₡", "₲", "Q", "L", "R$", "C$", "$U", "RD$"];
+    return noSpace.includes(c.symbol) ? `${c.symbol}${num}` : `${c.symbol} ${num}`;
+  }
+
   let pricingState = {
     currency: "USD",
     currencySymbol: "$",
@@ -423,15 +482,25 @@
     promoEndsAt: null,
   };
   let selectedCycle = "annual";
+  let selectedCountry = detectInitialCountryCode();
   let bcvRate = null;
-  let bcvSource = "";
+  let fxRates = { ...DEFAULT_FX };
+  let livePaymentMethods = [
+    { name: "Pago Móvil (Tasa BCV)", subtitle: "Venezuela" },
+    { name: "Binance Pay (USDT)", subtitle: "Global" },
+    { name: "Kontigo", subtitle: "Venezuela" },
+  ];
 
+  const selectCountryEl = document.getElementById("country-currency-select");
   const btnCycleMonthly = document.getElementById("cycle-monthly");
   const btnCycleAnnual = document.getElementById("cycle-annual");
+  const elFreePriceMain = document.getElementById("free-price-main");
   const elPriceOld = document.getElementById("price-old");
   const elPriceMain = document.getElementById("price-main");
   const elPriceUnit = document.getElementById("price-unit");
   const elProOfferPill = document.getElementById("pro-offer-pill");
+  const elLocalFxBox = document.getElementById("local-fx-box");
+  const elBcvLabel = document.getElementById("bcv-label");
   const elBcvAmount = document.getElementById("bcv-amount");
   const elBcvNote = document.getElementById("bcv-rate-note");
   const elPromoBar = document.getElementById("promo-bar");
@@ -439,6 +508,34 @@
   const elPromoText = document.getElementById("promo-text");
   const elPromoTimer = document.getElementById("promo-timer");
   const elPayMethods = document.getElementById("payment-methods-list");
+
+  if (selectCountryEl) {
+    selectCountryEl.value = selectedCountry;
+    selectCountryEl.addEventListener("change", () => {
+      const val = selectCountryEl.value;
+      if (COUNTRY_MAP[val]) {
+        selectedCountry = val;
+        localStorage.setItem("korsyx_country", val);
+        renderPricingAndPromo();
+        renderPaymentMethods();
+      }
+    });
+  }
+
+  function renderPaymentMethods() {
+    if (!elPayMethods) return;
+    const isVe = selectedCountry === "VE";
+    const visible = livePaymentMethods.filter(
+      (m) => isVe || !isVenezuelaOnlyMethod(m.name, m.subtitle)
+    );
+    elPayMethods.innerHTML = "";
+    visible.forEach((m) => {
+      const span = document.createElement("span");
+      span.className = "pay-pill";
+      span.textContent = m.name;
+      elPayMethods.appendChild(span);
+    });
+  }
 
   function isPromoLive(nowMs) {
     if (!pricingState.promoActive) return false;
@@ -480,7 +577,6 @@
     const promoLive = isPromoLive(now);
     const pct = promoLive ? Math.max(0, Math.min(90, Number(pricingState.promoDiscountPct) || 0)) : 0;
 
-    // Top Promo Bar
     if (elPromoBar) {
       if (promoLive && pricingState.promoTitle) {
         elPromoBar.classList.add("is-visible");
@@ -500,21 +596,27 @@
       }
     }
 
-    // Price calculation
+    const country = COUNTRY_MAP[selectedCountry] || COUNTRY_MAP.VE;
     const raw = selectedCycle === "annual" ? pricingState.annualPrice : pricingState.monthlyPrice;
     const finalUsd = Math.round(raw * (1 - pct / 100) * 100) / 100;
-    const sym = pricingState.currencySymbol || "$";
+    const isEur = country.mode === "direct_eur";
+    const eurMult = isEur ? Number(fxRates.EUR) || 0.92 : 1;
+    const sym = isEur ? "€" : pricingState.currencySymbol || "$";
+    const mainCurrency = isEur ? "EUR" : pricingState.currency || "USD";
+    const displayRaw = Math.round(raw * eurMult * 100) / 100;
+    const displayMain = Math.round(finalUsd * eurMult * 100) / 100;
 
-    if (elPriceMain) elPriceMain.textContent = `${sym}${finalUsd.toFixed(2)}`;
+    if (elFreePriceMain) elFreePriceMain.textContent = `${sym}0`;
+    if (elPriceMain) elPriceMain.textContent = `${sym}${displayMain.toFixed(2)}`;
     if (elPriceUnit) {
-      elPriceUnit.textContent = `${pricingState.currency || "USD"} / ${
+      elPriceUnit.textContent = `${mainCurrency} / ${
         selectedCycle === "annual" ? "año" : "mes"
       }`;
     }
 
     if (elPriceOld) {
       if (pct > 0 && finalUsd < raw) {
-        elPriceOld.textContent = `${sym}${raw.toFixed(2)}`;
+        elPriceOld.textContent = `${sym}${displayRaw.toFixed(2)}`;
         elPriceOld.classList.add("is-visible");
       } else {
         elPriceOld.classList.remove("is-visible");
@@ -530,14 +632,37 @@
       btnCycleAnnual.classList.toggle("active", selectedCycle === "annual");
     }
 
-    // Live BCV Bs amount (clean official BCV label, no external API brand names)
-    if (elBcvAmount && elBcvNote) {
-      if (bcvRate && bcvRate > 0) {
-        elBcvAmount.textContent = formatBs(finalUsd * bcvRate);
-        elBcvNote.textContent = `Tasa oficial BCV del día: Bs. ${bcvRate.toFixed(2)} / USD`;
+    if (elLocalFxBox) {
+      if (country.mode !== "usd_plus_local") {
+        elLocalFxBox.style.display = "none";
       } else {
-        elBcvAmount.textContent = "Calculada en la app";
-        elBcvNote.textContent = "Conversión automática a tasa oficial BCV al elegir Pago Móvil";
+        elLocalFxBox.style.display = "flex";
+        if (country.useBcv) {
+          if (elBcvLabel) elBcvLabel.textContent = "Referencia Pago Móvil (Tasa oficial BCV en vivo)";
+          if (elBcvAmount && elBcvNote) {
+            if (bcvRate && bcvRate > 0) {
+              elBcvAmount.textContent = formatBs(finalUsd * bcvRate);
+              elBcvNote.textContent = `Tasa oficial BCV del día: Bs. ${bcvRate.toFixed(2)} / USD`;
+            } else {
+              elBcvAmount.textContent = "Calculada en la app";
+              elBcvNote.textContent = "Conversión automática a tasa oficial BCV al elegir Pago Móvil";
+            }
+          }
+        } else {
+          const rate = Number(fxRates[country.currency]) || 0;
+          if (elBcvLabel) {
+            elBcvLabel.textContent = `Conversión aproximada (${country.name} · ${country.currency})`;
+          }
+          if (elBcvAmount && elBcvNote) {
+            if (rate > 0) {
+              elBcvAmount.textContent = formatCountryMoney(finalUsd * rate, country);
+              elBcvNote.textContent = `Referencia del día: 1 USD ≈ ${formatCountryMoney(rate, country)}`;
+            } else {
+              elBcvAmount.textContent = "--";
+              elBcvNote.textContent = "Consultando tasa del día...";
+            }
+          }
+        }
       }
     }
   }
@@ -591,60 +716,53 @@
       if (payRes.ok && elPayMethods) {
         const methods = await payRes.json();
         if (Array.isArray(methods) && methods.length > 0) {
-          elPayMethods.innerHTML = "";
-          methods.forEach((m) => {
-            const span = document.createElement("span");
-            span.className = "pay-pill";
-            span.textContent = m.name;
-            elPayMethods.appendChild(span);
-          });
+          livePaymentMethods = methods;
+          renderPaymentMethods();
         }
       }
     } catch {
-      /* keep built-in defaults seamlessly */
+      renderPaymentMethods();
     }
   }
 
-  async function fetchLiveBcv() {
+  async function fetchLiveRates() {
     try {
-      const r = await fetch("https://ve.dolarapi.com/v1/dolares/oficial");
-      if (r.ok) {
-        const data = await r.json();
+      const rFx = await fetch("https://open.er-api.com/v6/latest/USD");
+      if (rFx.ok) {
+        const dFx = await rFx.json();
+        if (dFx && dFx.rates) {
+          fxRates = { ...DEFAULT_FX, ...dFx.rates };
+          const vesRate = Number(dFx.rates.VES);
+          if (!bcvRate && vesRate > 1) {
+            bcvRate = vesRate;
+          }
+          renderPricingAndPromo();
+        }
+      }
+    } catch {
+      renderPricingAndPromo();
+    }
+    try {
+      const rBcv = await fetch("https://ve.dolarapi.com/v1/dolares/oficial");
+      if (rBcv.ok) {
+        const data = await rBcv.json();
         const rate = Number(data.promedio || data.venta);
         if (rate > 1) {
           bcvRate = rate;
-          bcvSource = "BCV Oficial";
-          renderPricingAndPromo();
-          return;
-        }
-      }
-    } catch {
-      /* try fallback */
-    }
-    try {
-      const r2 = await fetch("https://open.er-api.com/v6/latest/USD");
-      if (r2.ok) {
-        const d2 = await r2.json();
-        const rate = Number(d2?.rates?.VES);
-        if (rate > 1) {
-          bcvRate = rate;
-          bcvSource = "Referencia VES";
           renderPricingAndPromo();
         }
       }
     } catch {
-      /* fallback text already clean */
+      renderPricingAndPromo();
     }
   }
 
   renderPricingAndPromo();
+  renderPaymentMethods();
   fetchLiveStore();
-  fetchLiveBcv();
+  fetchLiveRates();
   window.setInterval(renderPricingAndPromo, 1000);
 
-  // ---------------------------------------------------------------------------
-  // 5B. LIVE VERIFIED USER REVIEWS (APPROVED FROM ADMIN PANEL)
-  // ---------------------------------------------------------------------------
   function escapeHtml(str) {
     return String(str || "")
       .replace(/&/g, "&amp;")
@@ -714,13 +832,10 @@
       section.style.display = "block";
       observeReveals(grid.querySelectorAll(".reveal"));
     } catch {
-      /* keep hidden cleanly when migration not yet applied */
+
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // 5C. PROFESSIONAL SCROLL PROGRESS BAR, REVEAL OBSERVER & TIMELINE FILL
-  // ---------------------------------------------------------------------------
   const scrollProgressEl = document.getElementById("scroll-progress");
   const timelineEl = document.getElementById("updates-timeline");
   const timelineFillEl = document.getElementById("timeline-rail-fill");
@@ -748,7 +863,6 @@
     nodes.forEach((el) => revealObserver.observe(el));
   }
 
-  // Auto-tag cards, heads, steps, trust box, FAQ items & closing box for smooth staggered entrance
   const autoRevealGroups = [
     ".section-head",
     ".cards-3 .card",
@@ -798,9 +912,6 @@
   window.addEventListener("resize", updateScrollDecorations, { passive: true });
   updateScrollDecorations();
 
-  // ---------------------------------------------------------------------------
-  // 6. SUBTLE DECEMBER-ONLY SNOWFALL (Strict month === 11, low CPU)
-  // ---------------------------------------------------------------------------
   const snowCanvas = document.getElementById("snow-canvas");
   if (snowCanvas && new Date().getMonth() === 11) {
     const sctx = snowCanvas.getContext("2d");

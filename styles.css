@@ -1,8 +1,3 @@
-/* ============================================================================
-   WinSpeed Pro — Official Landing & Download Site
-   Design language: Hardware precision dark telemetry (Obsidian + Vital Emerald)
-   ============================================================================ */
-
 :root {
   --bg: #080a0e;
   --bg-elevated: #0d1118;
@@ -88,7 +83,6 @@ button {
   padding: 0 24px;
 }
 
-/* Subtle December snowfall canvas */
 #snow-canvas {
   position: fixed;
   inset: 0;
@@ -98,7 +92,6 @@ button {
   z-index: 60;
 }
 
-/* Live Promo Strip (synced from Supabase) */
 .promo-bar {
   display: none;
   background: linear-gradient(90deg, #0d2118 0%, #0d1824 55%, #19160d 100%);
@@ -151,7 +144,6 @@ button {
   border-radius: 6px;
 }
 
-/* Header */
 .site-header {
   position: sticky;
   top: 0;
@@ -220,7 +212,6 @@ button {
   gap: 10px;
 }
 
-/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -278,7 +269,6 @@ button {
   justify-content: center;
 }
 
-/* Hero Section */
 .hero {
   position: relative;
   padding: 68px 0 80px;
@@ -373,7 +363,6 @@ button {
   gap: 5px;
 }
 
-/* Live Verified Download Counter */
 .dl-counter-pill {
   margin-top: 16px;
   display: inline-flex;
@@ -426,7 +415,6 @@ button {
   color: var(--text-dim);
 }
 
-/* Interactive Desktop App Preview Card */
 .app-preview {
   background: #0c1017;
   border: 1px solid #263145;
@@ -630,7 +618,6 @@ button {
   text-align: right;
 }
 
-/* Sections */
 .section {
   padding: 84px 0;
   border-bottom: 1px solid var(--border);
@@ -669,7 +656,6 @@ button {
   margin: 0;
 }
 
-/* 3-Step Problem/Solution Grid */
 .steps-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -708,7 +694,6 @@ button {
   color: var(--text-muted);
 }
 
-/* Interactive Feature Showcase */
 .showcase-wrap {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
@@ -864,7 +849,6 @@ button {
   border-radius: 7px;
 }
 
-/* Pricing Section */
 .pricing-top {
   display: flex;
   flex-wrap: wrap;
@@ -872,6 +856,56 @@ button {
   justify-content: space-between;
   gap: 20px;
   margin-bottom: 36px;
+}
+
+.pricing-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.country-select-wrap {
+  position: relative;
+}
+
+.country-select {
+  appearance: none;
+  background: #090c12
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
+  color: #eef2f7;
+  border: 1px solid var(--border-strong);
+  border-radius: 11px;
+  padding: 11px 36px 11px 14px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease;
+}
+
+.country-select:hover,
+.country-select:focus {
+  outline: none;
+  border-color: rgba(34, 229, 139, 0.55);
+}
+
+.country-select option {
+  background: #0c1018;
+  color: #eef2f7;
 }
 
 .cycle-switch {
@@ -1053,7 +1087,6 @@ button {
   border-radius: 7px;
 }
 
-/* Install 3 steps */
 .install-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1120,7 +1153,6 @@ button {
   border-top: 1px solid var(--border);
 }
 
-/* FAQ Accordion */
 .faq-list {
   display: grid;
   gap: 10px;
@@ -1178,7 +1210,6 @@ button {
   display: block;
 }
 
-/* Final CTA Banner */
 .closing-cta {
   padding: 76px 0;
 }
@@ -1209,7 +1240,6 @@ button {
   max-width: 560px;
 }
 
-/* Footer */
 .site-footer {
   border-top: 1px solid var(--border);
   padding: 28px 0;
@@ -1225,7 +1255,6 @@ button {
   gap: 14px;
 }
 
-/* Download feedback toast */
 .dl-toast {
   position: fixed;
   right: 22px;
@@ -1258,7 +1287,6 @@ button {
   color: #cbd5e1;
 }
 
-/* Responsive */
 .hero-grid > *,
 .showcase-wrap > *,
 .pricing-grid > *,
@@ -1409,7 +1437,6 @@ button {
     padding-top: 20px;
   }
 
-  /* App preview mobile fit */
   .preview-titlebar {
     height: auto;
     min-height: 40px;
@@ -1472,7 +1499,6 @@ button {
     font-size: 12px;
   }
 
-  /* Showcase & Plans mobile fit */
   .card,
   .install-step,
   .feature-stage,
@@ -1486,6 +1512,17 @@ button {
     align-items: stretch;
     gap: 16px;
     margin-bottom: 24px;
+  }
+
+  .pricing-controls {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .country-select-wrap,
+  .country-select {
+    width: 100%;
   }
 
   .cycle-switch {
@@ -1553,9 +1590,6 @@ button {
   }
 }
 
-/* ============================================================================
-   SCROLL PROGRESS BAR, SMOOTH REVEAL ANIMATIONS, TIMELINE & VERIFIED REVIEWS
-   ============================================================================ */
 .scroll-progress {
   position: fixed;
   top: 0;
@@ -1569,7 +1603,6 @@ button {
   box-shadow: 0 0 12px rgba(34, 229, 139, 0.55);
 }
 
-/* Smooth GPU-accelerated vertical-only scroll reveals (never causes horizontal overflow) */
 .reveal {
   opacity: 0;
   transform: translateY(22px);
@@ -1610,7 +1643,6 @@ button {
   }
 }
 
-/* Verified User Reviews Grid */
 .reviews-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1680,7 +1712,6 @@ button {
   color: var(--text-dim);
 }
 
-/* Non-Technical Update Evolution Timeline */
 .timeline {
   position: relative;
   max-width: 860px;
