@@ -1,7 +1,7 @@
 {
-  "version": "2.6.0",
+  "version": "2.7.0",
   "releasedAt": "2026-12-05",
-  "notes": "Túnel Inteligente WARP integrado automáticamente en Optimizar y Medir Mejora, Split-Tunnel WireGuard seguro Anti-Cheat (Wintun, 0% WinDivert), eliminación definitiva del Bloqueo de Región y reglas de Firewall, y sin inicio automático forzado.",
+  "notes": "Botón Mejorar Ping en 1 clic con comparativa limpia y nueva gráfica profesional, Smart RAM Guard (limpiador nativo de memoria Standby superior a ISLC + Reloj de 0.5 ms), Diagnóstico 3D dinámico adaptado a Laptop/Desktop con detección real de fallos térmicos y Salud Global transparente, y motor nativo Korsyx.exe optimizado en Rust.",
   "downloadUrl": "https://mtovardev.github.io/KorsyxPage/downloads/Korsyx_Setup.exe",
   "mandatory": false
 }
