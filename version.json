@@ -1,7 +1,7 @@
 {
-  "version": "2.5.1",
-  "releasedAt": "2026-12-04",
-  "notes": "Mis Juegos inicia limpio para que elijas solo los tuyos, selector de país y moneda integrado en el encabezado de la web, y actualizador con respaldo anti-404.",
+  "version": "2.6.0",
+  "releasedAt": "2026-12-05",
+  "notes": "Túnel Inteligente WARP integrado automáticamente en Optimizar y Medir Mejora, Split-Tunnel WireGuard seguro Anti-Cheat (Wintun, 0% WinDivert), eliminación definitiva del Bloqueo de Región y reglas de Firewall, y sin inicio automático forzado.",
   "downloadUrl": "https://mtovardev.github.io/KorsyxPage/downloads/Korsyx_Setup.exe",
   "mandatory": false
 }
